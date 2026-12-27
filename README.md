@@ -10,7 +10,7 @@ An ultra-modern, high-craft web portfolio showcasing applied machine learning sy
 
 - **VitaDrive**: Production car-vitals SaaS live at [vitadrive.vercel.app](https://vitadrive.vercel.app) — real-time telemetry ingestion, predictive maintenance forecasting, and PyTorch anomaly detection behind Clerk auth.
 - **FloodCommand (AtomCamp National AI Hackathon)**: 5-Agent autonomous disaster response pipeline parsing multilingual Urdu/Pashto WhatsApp SOS messages and dispatching rescue boats in under 90 seconds.
-- **MediGuide**: Bilingual (Urdu/English) clinical symptom-triage chatbot with real-time red-flag escalation warnings.
+- **MediGuide**: Urdu and English symptom-triage chatbot with instant emergency warnings.
 - **AudiWave**: Manifest V3 Chrome Extension converting browser audio streams to American Sign Language (ASL) gloss tokens.
 - **CNCF Peshawar Ecosystem**: Cloud-native microservices architecture, container orchestration, and community tech initiatives.
 - **Live Multi-Agent Telemetry Stream**: Interactive state machine execution and tokenization console.
@@ -42,12 +42,12 @@ An ultra-modern, high-craft web portfolio showcasing applied machine learning sy
 │   │   └── Ahmad_Aziz_Resume.pdf
 │   └── images/
 │       ├── ahmad_aziz.jpeg
-│       ├── neural_core.jpg
-│       ├── cloud_native.jpg
-│       ├── healthcare_ai.jpg
-│       ├── audiwave_preview.png
-│       ├── orion_suite.png
-│       └── vitadrive_preview.png
+│       ├── neural_core.webp
+│       ├── cloud_native.webp
+│       ├── healthcare_ai.webp
+│       ├── audiwave_preview.webp
+│       ├── orion_suite.webp
+│       └── vitadrive_preview.webp
 ├── index.html
 ├── styles.css
 ├── app.js

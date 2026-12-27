@@ -21,7 +21,8 @@
   <meta property="og:title" content="Ahmad Aziz — Associate AI Engineer & Full-Stack Systems" />
   <meta property="og:description"
     content="Portfolio of Ahmad Aziz — Associate AI Engineer, CS Junior at UET Peshawar, and CNCF Peshawar Co-Founder." />
-  <meta property="og:image" content="assets/images/ahmad_aziz.jpeg" />
+  <meta property="og:image" content="https://ahmad-aziz-web-portfolio.vercel.app/assets/images/ahmad_aziz.jpeg" />
+  <meta property="og:url" content="https://ahmad-aziz-web-portfolio.vercel.app/" />
 
   <!-- Google Fonts: Plus Jakarta Sans, Outfit, Instrument Serif, Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -331,7 +332,7 @@
         <!-- Project 0: VitaDrive (newest — live SaaS) -->
         <div class="studio-project-card" data-category="ai web">
           <div class="project-visual-header">
-            <img src="assets/images/vitadrive_preview.png" alt="VitaDrive Car Telemetry Dashboard"
+            <img src="assets/images/vitadrive_preview.webp" alt="VitaDrive Car Telemetry Dashboard"
               class="project-cover-img" loading="lazy" decoding="async" />
             <div class="project-badge-overlay cyan">Live SaaS</div>
           </div>
@@ -360,6 +361,7 @@
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
               </a>
+              <a class="project-code-link" href="https://github.com/adotak/vitadrive" target="_blank" rel="noopener">View code</a>
             </div>
           </div>
         </div>
@@ -367,7 +369,7 @@
         <!-- Project 1: FloodCommand -->
         <div class="studio-project-card" data-category="ai">
           <div class="project-visual-header">
-            <img src="assets/images/neural_core.jpg" alt="FloodCommand AI Architecture" class="project-cover-img"
+            <img src="assets/images/neural_core.webp" alt="FloodCommand AI Architecture" class="project-cover-img"
               loading="lazy" decoding="async" />
             <div class="project-badge-overlay">AtomCamp AI Hackathon</div>
           </div>
@@ -396,6 +398,7 @@
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
               </button>
+              <a class="project-code-link" href="https://github.com/adotak/FloodCommand_Cortexium_AtomCamp" target="_blank" rel="noopener">View code</a>
             </div>
           </div>
         </div>
@@ -403,7 +406,7 @@
         <!-- Project 2: MediGuide -->
         <div class="studio-project-card" data-category="ai health">
           <div class="project-visual-header">
-            <img src="assets/images/healthcare_ai.jpg" alt="MediGuide Healthcare AI" class="project-cover-img"
+            <img src="assets/images/healthcare_ai.webp" alt="MediGuide Healthcare AI" class="project-cover-img"
               loading="lazy" decoding="async" />
             <div class="project-badge-overlay cyan">Healthcare AI</div>
           </div>
@@ -414,13 +417,13 @@
               instant initial clinical triage and red-flag emergency detection for communities across Pakistan.
             </p>
             <div class="project-meta-chip cyan">
-              🏥 <strong>Impact:</strong> Native Urdu medical tokenization & instant clinical escalation warnings.
+              🏥 <strong>Impact:</strong> Instant emergency warnings in English and Urdu, even if the AI is offline.
             </div>
             <div class="tech-pills-row">
               <span class="tech-pill">Python</span>
               <span class="tech-pill">Gemini API</span>
               <span class="tech-pill">Urdu NLP</span>
-              <span class="tech-pill">Streamlit</span>
+              <span class="tech-pill">Gradio</span>
               <span class="tech-pill">Healthcare Triage</span>
             </div>
             <div class="project-card-action">
@@ -430,6 +433,7 @@
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
               </button>
+              <a class="project-code-link" href="https://github.com/adotak/Symptom-Triage-Chatbot" target="_blank" rel="noopener">View code</a>
             </div>
           </div>
         </div>
@@ -437,7 +441,7 @@
         <!-- Project 3: CNCF & Cloud Mesh -->
         <div class="studio-project-card" data-category="web">
           <div class="project-visual-header">
-            <img src="assets/images/cloud_native.jpg" alt="Cloud Native Kubernetes Cluster"
+            <img src="assets/images/cloud_native.webp" alt="Cloud Native Kubernetes Cluster"
               class="project-cover-img" loading="lazy" decoding="async" />
             <div class="project-badge-overlay">Cloud Architecture</div>
           </div>
@@ -471,7 +475,7 @@
         <!-- Project 4: AudiWave -->
         <div class="studio-project-card" data-category="ai health">
           <div class="project-visual-header">
-            <img src="assets/images/audiwave_preview.png" alt="AudiWave ASL Chrome Extension"
+            <img src="assets/images/audiwave_preview.webp" alt="AudiWave ASL Chrome Extension"
               class="project-cover-img" loading="lazy" decoding="async" />
             <div class="project-badge-overlay cyan">Chrome Extension</div>
           </div>
@@ -504,24 +508,25 @@
         <!-- Project 5: OilRigX / ORION -->
         <div class="studio-project-card" data-category="ai web">
           <div class="project-visual-header">
-            <img src="assets/images/orion_suite.png" alt="ORION Industrial AI Suite" class="project-cover-img"
+            <img src="assets/images/orion_suite.webp" alt="ORION Industrial AI Suite" class="project-cover-img"
               loading="lazy" decoding="async" />
             <div class="project-badge-overlay">Industrial AI</div>
           </div>
           <div class="project-card-content">
             <h3 class="project-headline">OilRigX (ORION)</h3>
             <p class="project-desc-text">
-              Full-stack industrial AI system combining sensor telemetry anomaly detection, computer vision inspection,
-              and a RAG-based LLM decision-support assistant for offshore rig monitoring.
+              Simulated offshore rig with a live dashboard. An Isolation Forest spots pressure leaks before a machine
+              fails, then software agents shut it down, trace the cause and send a robot to inspect.
             </p>
             <div class="project-meta-chip">
-              🛢️ <strong>Telemetry:</strong> Sensor anomaly scoring + retrieval augmented LLM diagnosis.
+              🛢️ <strong>Telemetry:</strong> Live WebSocket feed, early leak warnings and automatic shutdowns.
             </div>
             <div class="tech-pills-row">
               <span class="tech-pill">Python</span>
-              <span class="tech-pill">RAG / LangChain</span>
-              <span class="tech-pill">Computer Vision</span>
               <span class="tech-pill">FastAPI</span>
+              <span class="tech-pill">scikit-learn</span>
+              <span class="tech-pill">React + TypeScript</span>
+              <span class="tech-pill">Docker</span>
             </div>
             <div class="project-card-action">
               <button class="interactive-demo-btn" onclick="openDemoModal('orion')">
@@ -530,6 +535,7 @@
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
               </button>
+              <a class="project-code-link" href="https://github.com/adotak/Oil-Rig-System" target="_blank" rel="noopener">View code</a>
             </div>
           </div>
         </div>
@@ -1340,7 +1346,7 @@
       <div class="modal-header">
         <div>
           <h3>OilRigX (ORION) — Industrial AI Suite</h3>
-          <p style="font-size: 0.78rem; color: var(--gold-primary);">RAG Decision Support & Anomaly Detection Telemetry
+          <p style="font-size: 0.78rem; color: var(--gold-primary);">Anomaly Detection & Multi-Agent Response
           </p>
         </div>
         <button class="modal-close-icon-btn" onclick="closeDemoModal('orion')">
@@ -1353,8 +1359,8 @@
       <div class="modal-scroll-area">
         <h4 style="color: var(--gold-primary); margin-bottom: 8px;">Offshore Telemetry & Diagnostics</h4>
         <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">
-          ORION integrates deep sensor telemetry anomaly detection with a retrieval-augmented generation (RAG) assistant
-          to diagnose operational mechanical failures in real-time.
+          ORION watches a simulated rig, warns when a machine's pressure stops looking healthy, and checks the machines
+          upstream to find where a failure started. The demo below is a scripted example.
         </p>
 
         <!-- Live Orion Telemetry Test -->
@@ -1362,12 +1368,12 @@
           style="background: #080a0f; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline); padding: 18px; margin-bottom: 16px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
             <span class="copy-mini-label">Sensor Telemetry Scanner</span>
-            <button class="btn-solid btn-sm" onclick="runOrionScan()">Simulate Thermal Anomaly</button>
+            <button class="btn-solid btn-sm" onclick="runOrionScan()">Simulate a Leak</button>
           </div>
           <div class="font-mono" id="orion-telemetry-feed"
             style="font-size: 0.78rem; color: var(--gold-primary); line-height: 1.6;">
             [STATUS]: Sensor stream stable (Drill temp: 64°C • Vibration: 0.02g • Pressure: 1,200 PSI)<br>
-            [RAG LLM]: Ready for diagnostics inquiry.
+            [AGENTS]: Maintenance, Emergency, Safety and Robotics agents standing by.
           </div>
         </div>
       </div>

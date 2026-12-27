@@ -1371,8 +1371,11 @@ textarea.form-control-input {
     display: none;
   }
 
-  .telemetry-live-metrics-grid {
-    grid-template-columns: 1fr;
+  .hero-layout,
+  .bento-grid,
+  .telemetry-live-metrics-grid,
+  .contact-studio-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .section {
@@ -1851,4 +1854,17 @@ textarea.form-control-input {
   .marquee-track {
     animation: none;
   }
+}
+
+.project-code-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-code-link:hover {
+  color: var(--gold-primary);
 }

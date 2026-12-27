@@ -482,12 +482,12 @@ function runClusterStressTest() {
 function runOrionScan() {
   const feed = document.getElementById('orion-telemetry-feed');
   feed.innerHTML = `
-    ⚠️ [ANOMALY DETECTED]: Drill Bit 4B Thermal Spike (+32°C over baseline)<br>
-    🔍 [RAG QUERY]: Searching Rig Maintenance Manual (Section 8.4 - Thermal Thresholds)...<br>
-    🤖 [RAG DIAGNOSIS]: Recommend cooling pump flow rate increase by 15% and 200 RPM reduction to prevent seal failure.<br>
-    • <strong style="color: #4fd1c5;">ACTION DISPATCHED TO RIG TELEMETRY BUS</strong>
+    ⚠️ [MAINTENANCE AGENT]: V-101 is at 94% of its normal pressure. Possible leak.<br>
+    🚨 [EMERGENCY AGENT]: V-101 failed at 73% of normal pressure. Emergency shutdown started.<br>
+    🔍 [ROOT CAUSE]: Everything upstream was at normal pressure, so the leak is in V-101 itself.<br>
+    • <strong style="color: #4fd1c5;">AGV-1 SENT TO SECTOR A</strong>
   `;
-  showToast('Orion RAG Diagnosis Generated');
+  showToast('Leak found and contained');
 }
 
 /* ==========================================================================
