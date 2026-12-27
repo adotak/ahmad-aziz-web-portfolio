@@ -376,17 +376,16 @@
           <div class="project-card-content">
             <h3 class="project-headline">FloodCommand</h3>
             <p class="project-desc-text">
-              Autonomous Disaster Response System. Features a 5-agent AI pipeline (Claude Sonnet) that parses inbound
-              Urdu/Pashto WhatsApp SOS messages, clusters geo-coordinates with Redis, and dispatches NGO rescue teams in
-              under 90 seconds.
+              Team hackathon demo of flood response. Five rule-based agents read Roman Urdu and English distress
+              messages, score how urgent they are, place them on a map and pick a nearby NGO.
             </p>
             <div class="project-meta-chip">
-              ⚡ <strong>Benchmark:</strong> Multilingual WhatsApp SOS parsed to Leaflet rescue dispatch in &lt;90s.
+              ⚡ <strong>Live map:</strong> New messages appear on the dashboard as they arrive.
             </div>
             <div class="tech-pills-row">
               <span class="tech-pill">FastAPI</span>
-              <span class="tech-pill">Claude Sonnet</span>
-              <span class="tech-pill">Redis</span>
+              <span class="tech-pill">SQLite</span>
+              <span class="tech-pill">WebSocket</span>
               <span class="tech-pill">Next.js</span>
               <span class="tech-pill">Twilio</span>
               <span class="tech-pill">Leaflet.js</span>
@@ -549,11 +548,11 @@
        ========================================================================== -->
   <section class="section" id="telemetry">
     <div class="container">
-      <div class="section-label">Live Architecture & State Machine</div>
-      <h2 class="section-title">Live Architecture & Agent Telemetry</h2>
+      <div class="section-label">Interactive Simulation</div>
+      <h2 class="section-title">Agent Telemetry Playground</h2>
       <p class="section-subtitle">
-        Interactive real-time execution console monitoring multi-agent states, low-resource Urdu NLP tokenization, and
-        distributed Redis cluster telemetry.
+        A console you can play with, showing how a multi-agent rescue pipeline, Urdu and Pashto text processing and
+        an autoscaling cluster behave. All values here are simulated examples.
       </p>
 
       <div class="telemetry-console-wrapper">
@@ -572,7 +571,7 @@
           <div style="display: flex; align-items: center; gap: 14px;">
             <div class="pulse-pill" style="padding: 4px 10px; font-size: 0.72rem;">
               <span class="pulse-node"></span>
-              <span id="telem-status-pill">AGENT_SWARM: HEALTHY</span>
+              <span id="telem-status-pill">SIMULATION</span>
             </div>
             <span class="font-mono" style="color: #68d391; font-size: 0.74rem;">LATENCY: <span
                 id="telem-latency-val">12ms</span></span>
@@ -616,8 +615,8 @@
               <div class="telem-metric-val">5 Swarm Nodes</div>
             </div>
             <div class="telem-metric-card">
-              <div class="telem-metric-label">Classification Accuracy</div>
-              <div class="telem-metric-val">99.4% F1-Score</div>
+              <div class="telem-metric-label">Languages</div>
+              <div class="telem-metric-val">Urdu, Pashto, English</div>
             </div>
             <div class="telem-metric-card">
               <div class="telem-metric-label">Processed Signals</div>
@@ -631,18 +630,16 @@
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polygon points="5 3 19 12 5 21 5 3" />
               </svg>
-              Trigger Live Pipeline Step
+              Run a Sample Step
             </button>
           </div>
 
           <div class="telem-terminal-screen" id="telem-terminal-output">
-            <div class="telem-log-line dim">// Initializing Multi-Agent Orchestrator (FastAPI + Claude Sonnet 3.5 Core)
+            <div class="telem-log-line dim">// Simulated multi-agent pipeline
             </div>
             <div class="telem-log-line green">✓ [AGENT 1: INTAKE] Inbound streaming channel open (Twilio Webhook).</div>
-            <div class="telem-log-line gold">✓ [AGENT 2: TRIAGE] Severity decision model loaded in memory (ResNet +
-              Sonnet).</div>
-            <div class="telem-log-line cyan">✓ [AGENT 3: GEOSPATIAL] Redis Spatial Cluster synced: 34.0151° N, 71.9747°
-              E.</div>
+            <div class="telem-log-line gold">✓ [AGENT 2: TRIAGE] Severity rules loaded.</div>
+            <div class="telem-log-line cyan">✓ [AGENT 3: GEOSPATIAL] Location lookup ready: 34.0151° N, 71.9747° E.</div>
             <div class="telem-log-line gold">✓ [AGENT 4: DISPATCH] Unit 1122 standby: 6 rescue boats online.</div>
             <div class="telem-log-line green">✓ [AGENT 5: LEDGER] Telemetry audit daemon persistent. Ready for triggers.
             </div>
@@ -652,8 +649,8 @@
         <!-- Pane 2: Multilingual Urdu/Pashto Tokenizer -->
         <div class="telemetry-view-pane" id="pane-nlp">
           <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px;">
-            Test the live multilingual NLP tokenizer and intent extraction model. Type in Urdu, Pashto, or English to
-            inspect low-resource linguistic features:
+            Type in Urdu, Pashto or English to see how a message could be split into words and labelled. This runs simple
+            rules in your browser, not a trained model.
           </p>
 
           <div class="nlp-interactive-bar">
@@ -678,12 +675,11 @@
 
           <div class="telem-terminal-screen" id="nlp-terminal-output">
             <div class="telem-log-line gold">[TOKENIZER RESULTS]:</div>
-            <div class="telem-log-line cyan">• Detected Script: Urdu (Perso-Arabic) | Confidence: 99.8%</div>
+            <div class="telem-log-line cyan">• Detected Script: Urdu (Perso-Arabic)</div>
             <div class="telem-log-line green">• Extracted Tokens: ['سیلاب', 'پانی', 'گھر', 'داخل', 'مدد']</div>
-            <div class="telem-log-line gold">• Intent Classification: EMERGENCY_CRITICAL_RESCUE (Score: 0.994)</div>
-            <div class="telem-log-line green">• Named Entities: { HAZARD: 'FlashFlood', LOCATION: 'Nowshera District',
-              SEVERITY: 'CRITICAL' }</div>
-            <div class="telem-log-line dim">• Latency: 16.2ms via optimized FastText + Transformer Head.</div>
+            <div class="telem-log-line gold">• Intent Classification: EMERGENCY_RESCUE_DISPATCH</div>
+            <div class="telem-log-line green">• Named Entities: { HAZARD: 'Flood', SEVERITY: 'CRITICAL' }</div>
+            
           </div>
         </div>
 
@@ -718,8 +714,7 @@
           <div class="telem-terminal-screen" id="cluster-terminal-output">
             <div class="telem-log-line cyan">[CLUSTER]: Node 'k8s-master-uet-01' healthy. Ingress controller active.
             </div>
-            <div class="telem-log-line green">[METRICS]: Average response time 11.8ms | Zero packet loss over 100k
-              requests.</div>
+            <div class="telem-log-line green">[METRICS]: Sample values. Run the stress test to see how a cluster would scale.</div>
             <div class="telem-log-line dim">[AUTOSCALER]: HPA target 60% CPU — Current status within optimal operating
               bounds.</div>
           </div>
@@ -1123,7 +1118,7 @@
       <div class="modal-header">
         <div>
           <h3>FloodCommand — 5-Agent Pipeline Simulator</h3>
-          <p style="font-size: 0.78rem; color: var(--gold-primary);">AtomCamp National AI Hackathon 2025 • Autonomous
+          <p style="font-size: 0.78rem; color: var(--gold-primary);">AtomCamp National AI Hackathon • Autonomous
             Disaster Response</p>
         </div>
         <button class="modal-close-icon-btn" onclick="closeDemoModal('floodcommand')">
@@ -1135,8 +1130,7 @@
       </div>
       <div class="modal-scroll-area">
         <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
-          Test the live simulation of the autonomous disaster dispatch loop. Click a multilingual SOS report below to
-          simulate WhatsApp ingestion, agent reasoning stream, and automated rescue routing.
+          A scripted example of the dispatch loop. Click a message to follow it from WhatsApp to a rescue team.
         </p>
 
         <div
@@ -1320,21 +1314,21 @@
         <div
           style="background: #080a0f; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline); padding: 18px; margin-bottom: 16px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span class="copy-mini-label">Cluster Health & Node Telemetry</span>
+            <span class="copy-mini-label">Simulated Cluster</span>
             <button class="btn-ghost btn-sm" onclick="runClusterStressTest()">Run Ingress Benchmark</button>
           </div>
           <div class="font-mono" id="cluster-feed"
             style="font-size: 0.78rem; color: var(--cyan-primary); line-height: 1.6;">
             • Kubernetes Pods: 6 Active / 0 Restarting<br>
-            • Ingress Latency: 12ms avg (Redis Cache Hit 98.2%)<br>
+            • Ingress Latency: 12ms avg <br>
             • Active WebSocket Channels: 1,420 Connected
           </div>
         </div>
 
         <div
           style="background: rgba(255,255,255,0.03); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline);">
-          <strong style="color: var(--text-pure);">⚡ Highlights:</strong> Sub-50ms message latency, Redis in-memory
-          cache, JWT authentication, and automated GitHub Actions CI/CD workflows.
+          <strong style="color: var(--text-pure);">Note:</strong> The numbers above are simulated examples, not
+          measurements.
         </div>
       </div>
     </div>

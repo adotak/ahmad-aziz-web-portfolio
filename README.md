@@ -9,7 +9,7 @@ An ultra-modern, high-craft web portfolio showcasing applied machine learning sy
 ## ⚡ Key Highlights & Systems
 
 - **VitaDrive**: Production car-vitals SaaS live at [vitadrive.vercel.app](https://vitadrive.vercel.app) — real-time telemetry ingestion, predictive maintenance forecasting, and PyTorch anomaly detection behind Clerk auth.
-- **FloodCommand (AtomCamp National AI Hackathon)**: 5-Agent autonomous disaster response pipeline parsing multilingual Urdu/Pashto WhatsApp SOS messages and dispatching rescue boats in under 90 seconds.
+- **FloodCommand (AtomCamp National AI Hackathon)**: Team demo where five rule-based agents read Roman Urdu and English flood distress messages, score urgency, map them and pick a nearby NGO.
 - **MediGuide**: Urdu and English symptom-triage chatbot with instant emergency warnings.
 - **AudiWave**: Manifest V3 Chrome Extension converting browser audio streams to American Sign Language (ASL) gloss tokens.
 - **CNCF Peshawar Ecosystem**: Cloud-native microservices architecture, container orchestration, and community tech initiatives.

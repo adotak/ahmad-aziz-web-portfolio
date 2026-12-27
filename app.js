@@ -195,9 +195,9 @@ function runLiveAgentPipeline() {
 
   newLogBlock.innerHTML = `
     <div class="telem-log-line gold">[DISPATCH #${pipelineIteration++}] INBOUND TRIGGER → Lat: ${lat}°N, Lng: ${lng}°E (${loc})</div>
-    <div class="telem-log-line green">⚡ [AGENT 1: INTAKE] Tokenizer: Dialect UR/PS | FastText Score: 0.996</div>
+    <div class="telem-log-line green">⚡ [AGENT 1: INTAKE] Language: Urdu</div>
     <div class="telem-log-line cyan">🔍 [AGENT 2: TRIAGE] Hazard: FLASH_FLOOD_STRANDED | Severity: 9.6/10</div>
-    <div class="telem-log-line gold">📍 [AGENT 3: REDIS GEO] Matched Rescue Boat Cluster ID: RESCUE-1122-DELTA</div>
+    <div class="telem-log-line gold">📍 [AGENT 3: GEO] Matched Rescue Boat Cluster ID: RESCUE-1122-DELTA</div>
     <div class="telem-log-line green">🚀 [AGENT 4: DISPATCH] Route confirmed. ETA: ${(3.2 + Math.random() * 1.5).toFixed(1)} mins. Velocity: ${executionMs}ms</div>
   `;
 
@@ -223,6 +223,12 @@ function setNlpExample(text) {
   }
 }
 
+function escapeHtml(text) {
+  const el = document.createElement('div');
+  el.textContent = text;
+  return el.innerHTML;
+}
+
 function tokenizeLiveInput() {
   const input = document.getElementById('nlp-test-input');
   const output = document.getElementById('nlp-terminal-output');
@@ -238,7 +244,7 @@ function tokenizeLiveInput() {
   let tokens = [];
 
   if (/[\u0600-\u06FF]/.test(text)) {
-    if (text.includes('د') || text.includes('پاتې') || text.includes('ننوتي') || text.includes('او')) {
+    if (/[ښځڅډړږڼېۍ]/.test(text) || /(^|\s)د(\s|$)/.test(text)) {
       script = 'Pashto (Eastern Iranian)';
       intent = 'EMERGENCY_ROOFTOP_STRANDED';
       severity = 'CRITICAL';
@@ -260,15 +266,15 @@ function tokenizeLiveInput() {
     }
   }
 
-  const tokenString = JSON.stringify(tokens);
+  const tokenString = escapeHtml(JSON.stringify(tokens));
 
   output.innerHTML = `
-    <div class="telem-log-line gold">[TOKENIZER RESULTS FOR: "${text}"]:</div>
-    <div class="telem-log-line cyan">• Detected Language: ${script} | Tokenizer Confidence: 99.7%</div>
-    <div class="telem-log-line green">• Subword Tokens: ${tokenString}</div>
-    <div class="telem-log-line gold">• Intent Classification: ${intent} (Confidence: 0.993)</div>
+    <div class="telem-log-line gold">[RESULTS FOR: "${escapeHtml(text)}"]:</div>
+    <div class="telem-log-line cyan">• Detected Language: ${script}</div>
+    <div class="telem-log-line green">• Words: ${tokenString}</div>
+    <div class="telem-log-line gold">• Intent Classification: ${intent}</div>
     <div class="telem-log-line green">• Extracted Entities: { HAZARD: '${hazard}', SEVERITY: '${severity}', TIMESTAMP: '${new Date().toLocaleTimeString()}' }</div>
-    <div class="telem-log-line dim">• Transformer Inference: ${(12 + Math.random() * 5).toFixed(1)}ms | Zero Cache Misses</div>
+    
   `;
 
   showToast('NLP Tokenization Complete');
@@ -294,7 +300,7 @@ function simulateClusterLoad() {
   if (wsCountEl) wsCountEl.textContent = '4,280 Active';
   if (cpuValEl) cpuValEl.textContent = '42.8%';
 
-  showToast('Cluster Stress Test Passed (100% SLA)');
+  showToast('Simulated stress test finished');
 }
 
 function initTelemetryLiveTicker() {
@@ -322,14 +328,14 @@ function runFloodSim(type) {
   const steps = [
     { text: `[WEBHOOK] Inbound WhatsApp message received via Twilio endpoint.`, delay: 200, color: '#e6c387' },
     { text: `[AGENT 1: INTAKE] Detecting dialect & tokenizing raw text...`, delay: 600, color: '#cbd5e0' },
-    { text: `[AGENT 1] Dialect: ${type.toUpperCase()} | Confidence: 99.4%`, delay: 1100, color: '#68d391' },
+    { text: `[AGENT 1] Dialect: ${type.toUpperCase()} `, delay: 1100, color: '#68d391' },
     { text: `[AGENT 2: TRIAGE] Distress: Flood water ingress, rooftop entrapment.`, delay: 1600, color: '#cbd5e0' },
     { text: `[AGENT 2] Severity Score: 9.4/10 [CRITICAL_IMMEDIATE]`, delay: 2100, color: '#4fd1c5' },
-    { text: `[AGENT 3: GEOSPATIAL] Resolving coordinates & querying Redis spatial index...`, delay: 2600, color: '#cbd5e0' },
+    { text: `[AGENT 3: GEOSPATIAL] Resolving coordinates ...`, delay: 2600, color: '#cbd5e0' },
     { text: `[AGENT 3] Location: 34.0151° N, 71.9747° E (Nowshera Zone B). Proximity cluster identified.`, delay: 3100, color: '#68d391' },
     { text: `[AGENT 4: DISPATCH] Locating nearest rescue unit with motorized inflatable boat.`, delay: 3600, color: '#cbd5e0' },
     { text: `[AGENT 4] Assigned: Rescue Unit 1122 - Alpha 4 (ETA: 4.2 mins). Automated dispatch sent.`, delay: 4100, color: '#4fd1c5' },
-    { text: `[AGENT 5: AUDIT] Mission logged to persistent ledger. Dispatch completed in 1.4 seconds.`, delay: 4600, color: '#68d391' }
+    { text: `[AGENT 5: AUDIT] Mission logged. Simulation finished.`, delay: 4600, color: '#68d391' }
   ];
 
   let currentStep = 0;
@@ -474,9 +480,9 @@ function runClusterStressTest() {
     • [INGRESS STRESS TEST] Simulating 10,000 req/sec load...<br>
     • [KUBERNETES AUTOSCALER] Scaled from 6 to 18 Pods (Zero dropped packets)<br>
     • [REDIS BENCHMARK] Mean latency: 8.4ms | Throughput: 42,000 ops/sec<br>
-    • <strong style="color: #68d391;">STATUS: CLUSTER OPTIMAL (100% HEALTH SCORE)</strong>
+    • <strong style="color: #68d391;">STATUS: STABLE (simulated)</strong>
   `;
-  showToast('Cluster Benchmark Complete');
+  showToast('Simulated benchmark finished');
 }
 
 function runOrionScan() {
