@@ -1,79 +1,17 @@
-# Ahmad Aziz — Modern Web Portfolio
+# Portfolio
 
-> **Associate AI Engineer • Computer Science Junior @ UET Peshawar • Co-Founder CNCF Peshawar**
+**Live:** [ahmad-aziz-web-portfolio.vercel.app](https://ahmad-aziz-web-portfolio.vercel.app)
 
-An ultra-modern, high-craft web portfolio showcasing applied machine learning systems, autonomous multi-agent pipelines, distributed web platforms, and community leadership.
+My projects, shown on a household switchboard. Flip the main switch to cut the power and see which ones keep working without a connection.
 
----
-
-## ⚡ Key Highlights & Systems
-
-- **VitaDrive**: Production car-vitals SaaS live at [vitadrive.vercel.app](https://vitadrive.vercel.app) — real-time telemetry ingestion, predictive maintenance forecasting, and PyTorch anomaly detection behind Clerk auth.
-- **FloodCommand (AtomCamp National AI Hackathon)**: Team demo where five rule-based agents read Roman Urdu and English flood distress messages, score urgency, map them and pick a nearby NGO.
-- **MediGuide**: Urdu and English symptom-triage chatbot with instant emergency warnings.
-- **AudiWave**: Manifest V3 Chrome Extension converting browser audio streams to American Sign Language (ASL) gloss tokens.
-- **CNCF Peshawar Ecosystem**: Cloud-native microservices architecture, container orchestration, and community tech initiatives.
-- **Live Multi-Agent Telemetry Stream**: Interactive state machine execution and tokenization console.
-
----
-
-## 🛠️ Tech Stack & Architecture
-
-- **Core**: Vanilla HTML5, Modern Vanilla CSS3, ES6+ JavaScript
-- **Design System**: Studio Dark Tech, Glassmorphism, Bento Grid Architecture
-- **Typography**: Plus Jakarta Sans, Outfit, Instrument Serif, Space Grotesk
-- **Assets**: Optimized High-Resolution 3D Telemetry Graphics
-
-## ✨ Experience Layer
-
-- Scroll progress bar, IntersectionObserver scroll-reveal, cursor spotlight glow on cards
-- Typewriter hero role ticker, count-up stats, floating tech chips, aurora glow, mouse-tilt
-- Infinite tech marquee, back-to-top button, animated skill bars
-- Full mobile navigation (hamburger + overlay) — responsive below 768px
-- `prefers-reduced-motion` honored site-wide; lazy-loaded project imagery
-
----
-
-## 📂 Project Directory Structure
-
-```
-├── assets/
-│   ├── docs/
-│   │   └── Ahmad_Aziz_Resume.pdf
-│   └── images/
-│       ├── ahmad_aziz.jpeg
-│       ├── neural_core.webp
-│       ├── cloud_native.webp
-│       ├── healthcare_ai.webp
-│       ├── audiwave_preview.webp
-│       ├── orion_suite.webp
-│       └── vitadrive_preview.webp
-├── index.html
-├── styles.css
-├── app.js
-├── .gitignore
-└── README.md
-```
-
----
-
-## 🚀 Local Development
-
-Simply open `index.html` in any modern browser, or run a lightweight local static server:
+Plain HTML, CSS and JavaScript, with no build step. To run it:
 
 ```bash
-# Python
 python -m http.server 8000
-
-# Or Node.js
-npx serve
 ```
 
----
+Then open http://localhost:8000.
 
-## 📬 Contact & Coordinates
+To add a project, copy a `<li class="project">` in `index.html` and add its switch to the `rockers` list. Give both the class `needs-power` if the project stops without a connection, and update the count in `outage-bar`.
 
-- **Email**: [ahmadazizalt@gmail.com](mailto:ahmadazizalt@gmail.com)
-- **LinkedIn**: [linkedin.com/in/ahmadazizktk](https://linkedin.com/in/ahmadazizktk)
-- **GitHub**: [github.com/adotak](https://github.com/adotak)
-- **Location**: Peshawar, KPK, Pakistan
+Fonts are in `assets/fonts` with their licences: Changa, Atkinson Hyperlegible Next and Noto Nastaliq Urdu.

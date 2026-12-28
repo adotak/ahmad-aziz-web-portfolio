@@ -1,1391 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Ahmad Aziz — Associate AI Engineer & Full-Stack Systems</title>
-  <meta name="title" content="Ahmad Aziz — Associate AI Engineer & Full-Stack Systems" />
-  <meta name="description"
-    content="Portfolio of Ahmad Aziz — Associate AI Engineer, Computer Science Junior at UET Peshawar, and Co-Founder of CNCF Peshawar. Building autonomous multi-agent pipelines, bilingual NLP, and distributed systems." />
-  <meta name="keywords"
-    content="Ahmad Aziz, AI Engineer, Machine Learning, CNCF Peshawar, UET Peshawar, FloodCommand, Full Stack, Python, FastAPI, React, Node.js" />
-  <meta name="author" content="Ahmad Aziz" />
-  <meta name="theme-color" content="#07080b" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7ebd7'/%3E%3Cstop offset='1' stop-color='%23e6c387'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230e1017'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23e6c387' stroke-width='2'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='url(%23g)' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Ahmad Aziz — Associate AI Engineer & Full-Stack Systems" />
-  <meta property="og:description"
-    content="Portfolio of Ahmad Aziz — Associate AI Engineer, CS Junior at UET Peshawar, and CNCF Peshawar Co-Founder." />
-  <meta property="og:image" content="https://ahmad-aziz-web-portfolio.vercel.app/assets/images/ahmad_aziz.jpeg" />
-  <meta property="og:url" content="https://ahmad-aziz-web-portfolio.vercel.app/" />
-
-  <!-- Google Fonts: Plus Jakarta Sans, Outfit, Instrument Serif, Space Grotesk -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-
-  <link rel="preload" as="image" href="assets/images/ahmad_aziz.jpeg" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmad Aziz, Computer Science student in Peshawar</title>
+  <meta name="description" content="Ahmad Aziz builds AI and web projects for people in Pakistan. Flip the switch to see which ones keep working in a power cut.">
+  <meta property="og:title" content="Ahmad Aziz">
+  <meta property="og:description" content="AI and web projects for people in Pakistan, and which ones keep working in a power cut.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ahmad-aziz-web-portfolio.vercel.app/">
+  <meta property="og:image" content="https://ahmad-aziz-web-portfolio.vercel.app/assets/images/ahmad_aziz.jpeg">
+  <meta name="theme-color" content="#bcd8cb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6f9f7'/%3E%3Crect x='9' y='5' width='14' height='22' rx='3' fill='%23d5dfda'/%3E%3Crect x='9' y='5' width='14' height='11' rx='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='21' r='2.5' fill='%23d93a22'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/changa.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+  <a class="skip" href="#work">Skip to projects</a>
 
-  <!-- Scroll Progress Indicator -->
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- ==========================================================================
-       Site Header
-       ========================================================================== -->
-  <header class="site-header" id="header">
-    <div class="container nav-wrapper">
-      <a href="#hero" class="brand-sig">
-        <div class="brand-symbol">AA</div>
-        <div class="brand-details">
-          <h3>Ahmad Aziz</h3>
-          <p>Associate AI Engineer</p>
-        </div>
-      </a>
-
-      <ul class="nav-menu">
-        <li><a href="#about" class="nav-item-link">About</a></li>
-        <li><a href="#projects" class="nav-item-link">Projects</a></li>
-        <li><a href="#telemetry" class="nav-item-link">Telemetry</a></li>
-        <li><a href="#skills" class="nav-item-link">Skills</a></li>
-        <li><a href="#leadership" class="nav-item-link">Community</a></li>
-        <li><a href="#contact" class="nav-item-link">Contact</a></li>
-      </ul>
-
-      <div class="header-right">
-        <div class="pulse-pill">
-          <span class="pulse-node"></span>
-          <span>Open for AI Eng & Collabs</span>
-        </div>
-        <a href="assets/docs/Ahmad_Aziz_Resume.pdf" download class="btn-solid btn-sm" id="nav-resume-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span class="btn-label">Resume PDF</span>
-        </a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
+  <header class="top">
+    <a class="name" href="#main">Ahmad Aziz <span lang="ur" dir="rtl">احمد عزیز</span></a>
+    <nav aria-label="Main">
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <!-- Mobile Navigation Overlay -->
-  <nav class="mobile-nav" id="mobile-nav" aria-hidden="true">
-    <ul class="mobile-nav-list">
-      <li><a href="#about" class="mobile-nav-link">About</a></li>
-      <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
-      <li><a href="#telemetry" class="mobile-nav-link">Telemetry</a></li>
-      <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
-      <li><a href="#leadership" class="mobile-nav-link">Community</a></li>
-      <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
-    </ul>
-    <a href="assets/docs/Ahmad_Aziz_Resume.pdf" download class="btn-solid mobile-nav-resume">
-      Resume PDF
-    </a>
-  </nav>
-
-  <!-- ==========================================================================
-       Hero Section
-       ========================================================================== -->
-  <section class="hero-stage" id="hero">
-    <div class="container">
-      <div class="hero-layout">
-        <div>
-          <div class="section-label">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <path d="m4.93 4.93 4.24 4.24" />
-              <path d="m14.83 9.17 4.24-4.24" />
-              <path d="m14.83 14.83 4.24 4.24" />
-              <path d="m9.17 14.83-4.24 4.24" />
-            </svg>
-            Autonomous AI & Distributed Systems
-          </div>
-
-          <h1 class="hero-main-title">
-            Engineering <span class="gold-accent">Applied AI</span> with <span class="serif-flair">rigor & social
-              impact</span>.
-          </h1>
-
-          <p class="hero-lede">
-            Computer Science Junior at <strong>UET Peshawar</strong> and <strong>Co-Founder of CNCF Peshawar</strong>.
-            Architecting autonomous multi-agent pipelines, multilingual low-resource NLP, and high-concurrency cloud
-            backends designed for underserved communities.
-          </p>
-
-          <div class="role-ticker font-mono" aria-label="Current focus">
-            <span class="role-ticker-prefix">~/</span>
-            <span id="role-ticker-text">Associate AI Engineer</span>
-            <span class="role-caret" aria-hidden="true"></span>
-          </div>
-
-          <div class="hero-actions">
-            <a href="#projects" class="btn-solid">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polygon points="5 3 19 12 5 21 5 3" />
-              </svg>
-              Explore Engineered Systems
-            </a>
-            <a href="#telemetry" class="btn-ghost">
-              Launch Live Telemetry
-            </a>
-          </div>
-
-          <div class="hero-stats-bar">
-            <div class="stat-box">
-              <h4><span class="count-up" data-target="5">0</span><span>-Agent</span></h4>
-              <p>Autonomous AI Swarm</p>
-            </div>
-            <div class="stat-box">
-              <h4>&lt;<span class="count-up" data-target="90">0</span><span>s</span></h4>
-              <p>Disaster SOS Velocity</p>
-            </div>
-            <div class="stat-box">
-              <h4>CNCF<span> Lead</span></h4>
-              <p>Peshawar Chapter</p>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="hero-visual-card" id="hero-visual-card">
-            <div class="float-chip chip-1">FastAPI</div>
-            <div class="float-chip chip-2">Kubernetes</div>
-            <div class="float-chip chip-3">Claude Sonnet</div>
-            <div class="float-chip chip-4">Urdu NLP</div>
-            <div class="hero-profile-box">
-              <img src="assets/images/ahmad_aziz.jpeg" alt="Ahmad Aziz - Associate AI Engineer"
-                class="hero-profile-img" />
-              <div class="hero-card-footer">
-                <div>
-                  <h5>Ahmad Aziz</h5>
-                  <p>AI Engineer & Community Lead</p>
-                </div>
-                <div
-                  style="display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--text-muted);">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  <span>Peshawar, PK</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <a href="#about" class="scroll-hint" aria-label="Scroll to about section">
-      <span class="scroll-hint-text">Scroll</span>
-      <span class="scroll-hint-line" aria-hidden="true"></span>
-    </a>
-  </section>
-
-  <!-- ==========================================================================
-       Tech Stack Marquee
-       ========================================================================== -->
-  <div class="marquee-strip" aria-hidden="true">
-    <div class="marquee-track">
-      <span class="marquee-item">Python</span>
-      <span class="marquee-item">FastAPI</span>
-      <span class="marquee-item">Claude Sonnet</span>
-      <span class="marquee-item">Gemini API</span>
-      <span class="marquee-item">RAG Pipelines</span>
-      <span class="marquee-item">Kubernetes</span>
-      <span class="marquee-item">Docker</span>
-      <span class="marquee-item">Redis</span>
-      <span class="marquee-item">MongoDB</span>
-      <span class="marquee-item">React</span>
-      <span class="marquee-item">Next.js</span>
-      <span class="marquee-item">Node.js</span>
-      <span class="marquee-item">Socket.io</span>
-      <span class="marquee-item">Three.js</span>
-      <span class="marquee-item">Urdu NLP</span>
-      <span class="marquee-item">CI/CD</span>
-      <span class="marquee-item" data-dup="true">Python</span>
-      <span class="marquee-item" data-dup="true">FastAPI</span>
-      <span class="marquee-item" data-dup="true">Claude Sonnet</span>
-      <span class="marquee-item" data-dup="true">Gemini API</span>
-      <span class="marquee-item" data-dup="true">RAG Pipelines</span>
-      <span class="marquee-item" data-dup="true">Kubernetes</span>
-      <span class="marquee-item" data-dup="true">Docker</span>
-      <span class="marquee-item" data-dup="true">Redis</span>
-      <span class="marquee-item" data-dup="true">MongoDB</span>
-      <span class="marquee-item" data-dup="true">React</span>
-      <span class="marquee-item" data-dup="true">Next.js</span>
-      <span class="marquee-item" data-dup="true">Node.js</span>
-      <span class="marquee-item" data-dup="true">Socket.io</span>
-      <span class="marquee-item" data-dup="true">Three.js</span>
-      <span class="marquee-item" data-dup="true">Urdu NLP</span>
-      <span class="marquee-item" data-dup="true">CI/CD</span>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       About & Mission Section (Bento Grid)
-       ========================================================================== -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-label">Background & Philosophy</div>
-      <h2 class="section-title">Where Technical Depth Solves Real Problems</h2>
-
-      <div class="bento-grid" style="margin-top: 36px;">
-        <!-- Bento Main Card -->
-        <div class="bento-card">
-          <div class="editorial-quote">
-            "Technology is not interesting in isolation. It is interesting when it solves a problem for real people."
-          </div>
-          <p class="bento-body-text">
-            I am a Computer Science junior at <strong>UET Peshawar</strong> on track toward a Master's degree in
-            Artificial Intelligence. My passion lies in applying Data Science, Machine Learning, and Multi-Agent
-            Orchestration to build resilient solutions for Pakistan's underserved populations.
-          </p>
-          <p class="bento-body-text">
-            Whether building multilingual AI pipelines for regional emergency rescue in Urdu/Pashto or engineering
-            high-throughput WebSocket backends, I emphasize deep CS fundamentals: data structures, algorithmic
-            complexity, and scalable infrastructure.
-          </p>
-
-          <div class="sub-bento-grid">
-            <div class="sub-bento-item">
-              <div style="color: var(--gold-primary); font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">01 /
-                APPLIED AI</div>
-              <h5>Multi-Agent & Multilingual NLP</h5>
-              <p>Claude Sonnet & Gemini API prompt engineering, RAG pipelines, Urdu/Pashto low-resource tokenization.
-              </p>
-            </div>
-            <div class="sub-bento-item">
-              <div style="color: var(--cyan-primary); font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">02 /
-                FULL STACK</div>
-              <h5>FastAPI, MERN & Cloud</h5>
-              <p>Asynchronous microservices, Redis caching, MongoDB/MySQL schemas, and containerization.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bento Side Card -->
-        <div class="bento-card" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div class="section-label cyan" style="margin-bottom: 12px;">Core Ethos</div>
-            <h3 class="font-display" style="font-size: 1.45rem; color: var(--text-pure); margin-bottom: 12px;">"Top 5
-              but I am top 2 and I am not 2"</h3>
-            <p class="bento-body-text">
-              Committed to extreme execution, relentless curiosity, and engineering excellence across every layer of the
-              system architecture.
-            </p>
-          </div>
-
-          <div
-            style="padding: 16px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-hairline);">
-            <div style="font-size: 0.82rem; font-weight: 700; color: var(--gold-primary); margin-bottom: 6px;">COMMUNITY
-              FIRST</div>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">
-              Co-Founder of CNCF Peshawar, Co-Chair of Communications at ASME UET, and lead organizer for Peshawar's AWS
-              Cloud Day and Supabase meetups.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Featured Projects Showcase
-       ========================================================================== -->
-  <section class="section" id="projects" style="background: rgba(12, 14, 21, 0.4);">
-    <div class="container">
-      <div
-        style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 36px;">
-        <div>
-          <div class="section-label cyan">Production Systems</div>
-          <h2 class="section-title">Engineered Projects & Live Demos</h2>
-        </div>
-
-        <!-- Category Filter -->
-        <div class="project-filters-bar">
-          <button class="filter-chip active" data-filter="all">All Systems</button>
-          <button class="filter-chip" data-filter="ai">AI & Multi-Agent</button>
-          <button class="filter-chip" data-filter="web">Full-Stack & Cloud</button>
-          <button class="filter-chip" data-filter="health">Healthcare & Accessibility</button>
-        </div>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>When the power goes, most of my projects keep going.</h1>
+        <p>I’m a Computer Science student at UET Peshawar, interested in AI and Data Science. I build things for people in Pakistan, where a power cut often takes the Wi-Fi with it.</p>
+        <p class="hint" id="hint">Flip the main switch to see what still works.</p>
       </div>
 
-      <!-- Projects Showcase Grid -->
-      <div class="projects-showcase-grid">
-
-        <!-- Project 0: VitaDrive (newest — live SaaS) -->
-        <div class="studio-project-card" data-category="ai web">
-          <div class="project-visual-header">
-            <img src="assets/images/vitadrive_preview.webp" alt="VitaDrive Car Telemetry Dashboard"
-              class="project-cover-img" loading="lazy" decoding="async" />
-            <div class="project-badge-overlay cyan">Live SaaS</div>
-          </div>
-          <div class="project-card-content">
-            <h3 class="project-headline">VitaDrive</h3>
-            <p class="project-desc-text">
-              Production car-vitals SaaS deployed on Vercel. Real-time telemetry ingestion, threshold alerts,
-              predictive maintenance forecasting, and a PyTorch autoencoder for anomaly detection — behind Clerk
-              auth with per-user Postgres data.
-            </p>
-            <div class="project-meta-chip cyan">
-              🚗 <strong>Live:</strong> Deployed at vitadrive.vercel.app with CI (ruff, mypy, pytest, Playwright).
-            </div>
-            <div class="tech-pills-row">
-              <span class="tech-pill">Python</span>
-              <span class="tech-pill">FastAPI</span>
-              <span class="tech-pill">PostgreSQL</span>
-              <span class="tech-pill">PyTorch</span>
-              <span class="tech-pill">Clerk</span>
-              <span class="tech-pill">Vercel</span>
-            </div>
-            <div class="project-card-action">
-              <a class="interactive-demo-btn" href="https://vitadrive.vercel.app" target="_blank" rel="noopener">
-                <span>Open Live App</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </a>
-              <a class="project-code-link" href="https://github.com/adotak/vitadrive" target="_blank" rel="noopener">View code</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 1: FloodCommand -->
-        <div class="studio-project-card" data-category="ai">
-          <div class="project-visual-header">
-            <img src="assets/images/neural_core.webp" alt="FloodCommand AI Architecture" class="project-cover-img"
-              loading="lazy" decoding="async" />
-            <div class="project-badge-overlay">AtomCamp AI Hackathon</div>
-          </div>
-          <div class="project-card-content">
-            <h3 class="project-headline">FloodCommand</h3>
-            <p class="project-desc-text">
-              Team hackathon demo of flood response. Five rule-based agents read Roman Urdu and English distress
-              messages, score how urgent they are, place them on a map and pick a nearby NGO.
-            </p>
-            <div class="project-meta-chip">
-              ⚡ <strong>Live map:</strong> New messages appear on the dashboard as they arrive.
-            </div>
-            <div class="tech-pills-row">
-              <span class="tech-pill">FastAPI</span>
-              <span class="tech-pill">SQLite</span>
-              <span class="tech-pill">WebSocket</span>
-              <span class="tech-pill">Next.js</span>
-              <span class="tech-pill">Twilio</span>
-              <span class="tech-pill">Leaflet.js</span>
-            </div>
-            <div class="project-card-action">
-              <button class="interactive-demo-btn" onclick="openDemoModal('floodcommand')">
-                <span>Launch Agent Simulator</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-              <a class="project-code-link" href="https://github.com/adotak/FloodCommand_Cortexium_AtomCamp" target="_blank" rel="noopener">View code</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2: MediGuide -->
-        <div class="studio-project-card" data-category="ai health">
-          <div class="project-visual-header">
-            <img src="assets/images/healthcare_ai.webp" alt="MediGuide Healthcare AI" class="project-cover-img"
-              loading="lazy" decoding="async" />
-            <div class="project-badge-overlay cyan">Healthcare AI</div>
-          </div>
-          <div class="project-card-content">
-            <h3 class="project-headline">MediGuide</h3>
-            <p class="project-desc-text">
-              Bilingual (English & Urdu) AI symptom-triage chatbot engineered with Python and the Gemini API. Provides
-              instant initial clinical triage and red-flag emergency detection for communities across Pakistan.
-            </p>
-            <div class="project-meta-chip cyan">
-              🏥 <strong>Impact:</strong> Instant emergency warnings in English and Urdu, even if the AI is offline.
-            </div>
-            <div class="tech-pills-row">
-              <span class="tech-pill">Python</span>
-              <span class="tech-pill">Gemini API</span>
-              <span class="tech-pill">Urdu NLP</span>
-              <span class="tech-pill">Gradio</span>
-              <span class="tech-pill">Healthcare Triage</span>
-            </div>
-            <div class="project-card-action">
-              <button class="interactive-demo-btn" onclick="openDemoModal('mediguide')">
-                <span>Launch Triage Chatbot</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-              <a class="project-code-link" href="https://github.com/adotak/Symptom-Triage-Chatbot" target="_blank" rel="noopener">View code</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3: CNCF & Cloud Mesh -->
-        <div class="studio-project-card" data-category="web">
-          <div class="project-visual-header">
-            <img src="assets/images/cloud_native.webp" alt="Cloud Native Kubernetes Cluster"
-              class="project-cover-img" loading="lazy" decoding="async" />
-            <div class="project-badge-overlay">Cloud Architecture</div>
-          </div>
-          <div class="project-card-content">
-            <h3 class="project-headline">CNCF Cloud Ecosystem</h3>
-            <p class="project-desc-text">
-              Cloud-native microservices architecture experiments and community learning topology designed for CNCF
-              Peshawar. Implements container orchestration, service meshes, and GitOps CI/CD delivery pipelines.
-            </p>
-            <div class="project-meta-chip">
-              ☁️ <strong>Ecosystem:</strong> Kubernetes clusters, Docker multi-stage builds, and Prometheus telemetry.
-            </div>
-            <div class="tech-pills-row">
-              <span class="tech-pill">Docker</span>
-              <span class="tech-pill">Kubernetes</span>
-              <span class="tech-pill">Microservices</span>
-              <span class="tech-pill">FastAPI</span>
-              <span class="tech-pill">CI/CD</span>
-            </div>
-            <div class="project-card-action">
-              <button class="interactive-demo-btn" onclick="openDemoModal('synapse')">
-                <span>View Architecture Specs</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4: AudiWave -->
-        <div class="studio-project-card" data-category="ai health">
-          <div class="project-visual-header">
-            <img src="assets/images/audiwave_preview.webp" alt="AudiWave ASL Chrome Extension"
-              class="project-cover-img" loading="lazy" decoding="async" />
-            <div class="project-badge-overlay cyan">Chrome Extension</div>
-          </div>
-          <div class="project-card-content">
-            <h3 class="project-headline">AudiWave</h3>
-            <p class="project-desc-text">
-              Real-time Manifest V3 Chrome Extension translating browser audio into American Sign Language (ASL) through
-              a speech-to-NLP-to-gloss pipeline with a 3D avatar supporting sentiment-driven facial expressions.
-            </p>
-            <div class="project-meta-chip cyan">
-              🤟 <strong>Feature:</strong> Phased NLP-to-gloss translation pipeline with dialect adaptation.
-            </div>
-            <div class="tech-pills-row">
-              <span class="tech-pill">Manifest V3</span>
-              <span class="tech-pill">Web Audio API</span>
-              <span class="tech-pill">ASL Gloss NLP</span>
-              <span class="tech-pill">Three.js</span>
-            </div>
-            <div class="project-card-action">
-              <button class="interactive-demo-btn" onclick="openDemoModal('audiwave')">
-                <span>Test Audio Pipeline</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 5: OilRigX / ORION -->
-        <div class="studio-project-card" data-category="ai web">
-          <div class="project-visual-header">
-            <img src="assets/images/orion_suite.webp" alt="ORION Industrial AI Suite" class="project-cover-img"
-              loading="lazy" decoding="async" />
-            <div class="project-badge-overlay">Industrial AI</div>
-          </div>
-          <div class="project-card-content">
-            <h3 class="project-headline">OilRigX (ORION)</h3>
-            <p class="project-desc-text">
-              Simulated offshore rig with a live dashboard. An Isolation Forest spots pressure leaks before a machine
-              fails, then software agents shut it down, trace the cause and send a robot to inspect.
-            </p>
-            <div class="project-meta-chip">
-              🛢️ <strong>Telemetry:</strong> Live WebSocket feed, early leak warnings and automatic shutdowns.
-            </div>
-            <div class="tech-pills-row">
-              <span class="tech-pill">Python</span>
-              <span class="tech-pill">FastAPI</span>
-              <span class="tech-pill">scikit-learn</span>
-              <span class="tech-pill">React + TypeScript</span>
-              <span class="tech-pill">Docker</span>
-            </div>
-            <div class="project-card-action">
-              <button class="interactive-demo-btn" onclick="openDemoModal('orion')">
-                <span>Inspect Telemetry Suite</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-              <a class="project-code-link" href="https://github.com/adotak/Oil-Rig-System" target="_blank" rel="noopener">View code</a>
-            </div>
-          </div>
-        </div>
-
+      <div class="board">
+        <ul class="rockers">
+            <li><a class="rocker needs-power" href="#signbridge"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">SignBridge</span></a></li>
+            <li><a class="rocker" href="#mediguide"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">MediGuide</span></a></li>
+            <li><a class="rocker" href="#lexmind"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">LexMind</span></a></li>
+            <li><a class="rocker needs-power" href="#floodcommand"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">FloodCommand</span></a></li>
+            <li><a class="rocker needs-power" href="#shehr-ai"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">Shehr AI</span></a></li>
+            <li><a class="rocker" href="#vitadrive"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">VitaDrive</span></a></li>
+            <li><a class="rocker" href="#oilrigx"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">OilRigX</span></a></li>
+            <li><a class="rocker" href="#chaos-lab"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">Agent Chaos Lab</span></a></li>
+            <li><a class="rocker" href="#routinemate"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">RoutineMate</span></a></li>
+            <li><a class="rocker" href="#momentmap"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">MomentMap</span></a></li>
+            <li><a class="rocker" href="#skip-the-scroll"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">Skip the Scroll</span></a></li>
+            <li><a class="rocker needs-power" href="#synapse"><span class="rocker-key" aria-hidden="true"></span><span class="rocker-name">Synapse</span></a></li>
+        </ul>
+        <button class="main-switch" id="power" type="button" role="switch" aria-checked="true" aria-describedby="hint">
+          <span class="main-key" aria-hidden="true"><span class="main-lamp"></span></span>
+          <span class="main-label">Main switch <span lang="ur" dir="rtl">بجلی</span></span>
+        </button>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==========================================================================
-       Enhanced Live Architecture & Agent Telemetry Console
-       ========================================================================== -->
-  <section class="section" id="telemetry">
-    <div class="container">
-      <div class="section-label">Interactive Simulation</div>
-      <h2 class="section-title">Agent Telemetry Playground</h2>
-      <p class="section-subtitle">
-        A console you can play with, showing how a multi-agent rescue pipeline, Urdu and Pashto text processing and
-        an autoscaling cluster behave. All values here are simulated examples.
-      </p>
+    <section class="work" id="work">
+      <h2>Projects</h2>
 
-      <div class="telemetry-console-wrapper">
-        <!-- Top status bar -->
-        <div class="telemetry-header-bar">
-          <div class="telemetry-node-status">
-            <div class="telemetry-window-dots">
-              <div class="win-dot red"></div>
-              <div class="win-dot yellow"></div>
-              <div class="win-dot green"></div>
-            </div>
-            <span class="font-mono" style="font-size: 0.78rem; color: var(--text-pure); font-weight: 600;">node-01:
-              uet-peshawar-cluster</span>
-          </div>
+        <div class="group"><h3>For people in Pakistan</h3><p aria-hidden="true">In a power cut</p></div>
+        <ul class="projects">
+          <li class="project needs-power" id="signbridge">
+            <h4>SignBridge</h4>
+            <p>Turns speech and text into sign language with a 3D avatar, and signs back into text and speech.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>Needs a connection.</span></p>
+            <p class="links"><a href="https://github.com/adotak/signbridge">Code<span class="sr-only"> for SignBridge</span></a></p>
+          </li>
+          <li class="project" id="mediguide">
+            <h4>MediGuide</h4>
+            <p>Symptom-triage chatbot in English and Urdu.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>The AI stops, but its emergency warnings still appear.</span></p>
+            <p class="links"><a href="https://github.com/adotak/Symptom-Triage-Chatbot">Code<span class="sr-only"> for MediGuide</span></a></p>
+          </li>
+          <li class="project" id="lexmind">
+            <h4>LexMind</h4>
+            <p>Answers questions about Pakistan’s Constitution and removes any citation it can’t verify.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>Runs on your laptop and still finds the matching articles.</span></p>
+            <p class="links"><a href="https://github.com/adotak/LexMind">Code<span class="sr-only"> for LexMind</span></a></p>
+          </li>
+          <li class="project needs-power" id="floodcommand">
+            <h4>FloodCommand</h4>
+            <p>Team hackathon demo that reads flood distress messages and picks a nearby NGO.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>Needs a connection.</span></p>
+            <p class="links"><a href="https://github.com/adotak/FloodCommand_Cortexium_AtomCamp">Code<span class="sr-only"> for FloodCommand</span></a>
+              <a href="https://flood-command-cortexium-atom-camp.vercel.app">Open FloodCommand</a></p>
+          </li>
+          <li class="project needs-power" id="shehr-ai">
+            <h4>Shehr AI</h4>
+            <p>Guide to Pakistan’s historic capitals.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>Needs a connection.</span></p>
+            <p class="links"><a href="https://github.com/adotak/shehr-ai">Code<span class="sr-only"> for Shehr AI</span></a>
+              <a href="https://shehr-ai.vercel.app">Open Shehr AI</a></p>
+          </li>
+        </ul>
 
-          <div style="display: flex; align-items: center; gap: 14px;">
-            <div class="pulse-pill" style="padding: 4px 10px; font-size: 0.72rem;">
-              <span class="pulse-node"></span>
-              <span id="telem-status-pill">SIMULATION</span>
-            </div>
-            <span class="font-mono" style="color: #68d391; font-size: 0.74rem;">LATENCY: <span
-                id="telem-latency-val">12ms</span></span>
-          </div>
+        <div class="group"><h3>Machines and agents</h3><p aria-hidden="true">In a power cut</p></div>
+        <div class="shots">
+          <img src="assets/images/vitadrive.webp" width="1200" height="750" loading="lazy" alt="VitaDrive showing a car’s range, upcoming services and one fault code">
+          <img src="assets/images/oilrigx.webp" width="1200" height="750" loading="lazy" alt="OilRigX showing four machines, one of them losing pressure">
         </div>
+        <ul class="projects">
+          <li class="project" id="vitadrive">
+            <h4>VitaDrive</h4>
+            <p>Turns car sensor data into health alerts, maintenance forecasts and trip history.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>The unit in the car stores readings and sends them later.</span></p>
+            <p class="links"><a href="https://github.com/adotak/vitadrive">Code<span class="sr-only"> for VitaDrive</span></a>
+              <a href="https://vitadrive.vercel.app">Open VitaDrive</a></p>
+          </li>
+          <li class="project" id="oilrigx">
+            <h4>OilRigX</h4>
+            <p>Simulated oil rig where software agents spot leaks early, shut machines down and trace the cause.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>The whole rig runs on one laptop.</span></p>
+            <p class="links"><a href="https://github.com/adotak/Oil-Rig-System">Code<span class="sr-only"> for OilRigX</span></a></p>
+          </li>
+          <li class="project" id="chaos-lab">
+            <h4>Agent Chaos Lab</h4>
+            <p>Tests which AI agents pay twice, or lie about it, when the power fails halfway through a payment.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>Cutting the power is the test.</span></p>
+            <p class="links"><a href="https://github.com/adotak/agent-chaos-lab">Code<span class="sr-only"> for Agent Chaos Lab</span></a></p>
+          </li>
+        </ul>
 
-        <!-- Console Tab Selector -->
-        <div class="telemetry-tab-nav">
-          <button class="telem-tab-btn active" onclick="switchTelemetryTab('multiagent', this)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M3 12h3m12 0h3M12 3v3m0 12v3" />
-            </svg>
-            Multi-Agent State Machine
-          </button>
-          <button class="telem-tab-btn" onclick="switchTelemetryTab('nlp', this)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="4 17 10 11 4 5" />
-              <line x1="12" y1="19" x2="20" y2="19" />
-            </svg>
-            Multilingual Urdu/Pashto Tokenizer
-          </button>
-          <button class="telem-tab-btn" onclick="switchTelemetryTab('cluster', this)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect width="18" height="18" x="3" y="3" rx="2" />
-              <path d="m9 8 6 4-6 4Z" />
-            </svg>
-            Cluster Telemetry & Ingress
-          </button>
-        </div>
+        <div class="group"><h3>Everyday apps</h3><p aria-hidden="true">In a power cut</p></div>
+        <ul class="projects">
+          <li class="project" id="routinemate">
+            <h4>RoutineMate</h4>
+            <p>Routine planner for students, with reminders and a focus timer. Built with a teammate.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>Your routines and reminders stay on the phone.</span></p>
+            <p class="links"><a href="https://github.com/adotak/RoutineMate">Code<span class="sr-only"> for RoutineMate</span></a></p>
+          </li>
+          <li class="project" id="momentmap">
+            <h4>MomentMap</h4>
+            <p>Community events in English and Urdu, with accessibility details and volunteer shifts.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>Opens and saves events as normal.</span></p>
+            <p class="links"><a href="https://github.com/adotak/MomentMap">Code<span class="sr-only"> for MomentMap</span></a>
+              <a href="https://adotak.github.io/MomentMap/">Open MomentMap</a></p>
+          </li>
+          <li class="project" id="skip-the-scroll">
+            <h4>Skip the Scroll</h4>
+            <p>Say what you need and get a short deck that ends, instead of a feed that doesn’t.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>Offers starter decks saved in the app.</span></p>
+            <p class="links"><a href="https://github.com/adotak/bas-skip-the-scroll">Code<span class="sr-only"> for Skip the Scroll</span></a></p>
+          </li>
+          <li class="project needs-power" id="synapse">
+            <h4>Synapse</h4>
+            <p>One shared chat room. Pick a name and start talking.</p>
+            <p class="outage"><span class="lamp" aria-hidden="true"></span><span><span class="when">In a power cut: </span>Needs a connection.</span></p>
+            <p class="links"><a href="https://github.com/adotak/synapse">Code<span class="sr-only"> for Synapse</span></a>
+              <a href="https://adotak.github.io/synapse/">Open Synapse</a></p>
+          </li>
+        </ul>
 
-        <!-- Pane 1: Multi-Agent State Machine -->
-        <div class="telemetry-view-pane active" id="pane-multiagent">
-          <div class="telemetry-live-metrics-grid">
-            <div class="telem-metric-card">
-              <div class="telem-metric-label">Pipeline Execution Velocity</div>
-              <div class="telem-metric-val" id="telem-velocity-val">0.042s</div>
-            </div>
-            <div class="telem-metric-card">
-              <div class="telem-metric-label">Active Autonomous Agents</div>
-              <div class="telem-metric-val">5 Swarm Nodes</div>
-            </div>
-            <div class="telem-metric-card">
-              <div class="telem-metric-label">Languages</div>
-              <div class="telem-metric-val">Urdu, Pashto, English</div>
-            </div>
-            <div class="telem-metric-card">
-              <div class="telem-metric-label">Processed Signals</div>
-              <div class="telem-metric-val" id="telem-signals-count">12,842</div>
-            </div>
-          </div>
+      <h3 class="alone">Practice projects</h3>
+      <p class="also">Smaller things I built to learn: <a href="https://github.com/adotak/spotify-genre-classification">predicting a song’s genre</a>, <a href="https://github.com/adotak/Feature-Engineering-Toolkit">ranking features in student data</a>, <a href="https://github.com/adotak/naive-bayes-text-classifier-machine-learning">sorting news posts into topics</a>, <a href="https://github.com/adotak/Smart-Attendance">attendance by face recognition</a> and <a href="https://github.com/adotak/Online-Bookstore-Management-API">a bookstore API</a>.</p>
+    </section>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <span class="copy-mini-label">Real-Time Python Async Agent Loop</span>
-            <button class="btn-solid btn-sm" onclick="runLiveAgentPipeline()">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polygon points="5 3 19 12 5 21 5 3" />
-              </svg>
-              Run a Sample Step
-            </button>
-          </div>
-
-          <div class="telem-terminal-screen" id="telem-terminal-output">
-            <div class="telem-log-line dim">// Simulated multi-agent pipeline
-            </div>
-            <div class="telem-log-line green">✓ [AGENT 1: INTAKE] Inbound streaming channel open (Twilio Webhook).</div>
-            <div class="telem-log-line gold">✓ [AGENT 2: TRIAGE] Severity rules loaded.</div>
-            <div class="telem-log-line cyan">✓ [AGENT 3: GEOSPATIAL] Location lookup ready: 34.0151° N, 71.9747° E.</div>
-            <div class="telem-log-line gold">✓ [AGENT 4: DISPATCH] Unit 1122 standby: 6 rescue boats online.</div>
-            <div class="telem-log-line green">✓ [AGENT 5: LEDGER] Telemetry audit daemon persistent. Ready for triggers.
-            </div>
-          </div>
-        </div>
-
-        <!-- Pane 2: Multilingual Urdu/Pashto Tokenizer -->
-        <div class="telemetry-view-pane" id="pane-nlp">
-          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px;">
-            Type in Urdu, Pashto or English to see how a message could be split into words and labelled. This runs simple
-            rules in your browser, not a trained model.
-          </p>
-
-          <div class="nlp-interactive-bar">
-            <input type="text" class="nlp-input-field" id="nlp-test-input"
-              value="سیلاب کا پانی گھر میں داخل ہو گیا ہے، فوری مدد چاہیے"
-              placeholder="Type Urdu, Pashto or English..." />
-            <button class="btn-cyan-solid" onclick="tokenizeLiveInput()">
-              ⚡ Tokenize NLP
-            </button>
-          </div>
-
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
-            <span style="font-size: 0.75rem; color: var(--text-muted);">Quick test phrases:</span>
-            <button class="btn-ghost btn-sm"
-              onclick="setNlpExample('سیلاب کا پانی گھر میں داخل ہو گیا ہے، فوری مدد چاہیے')">Urdu Flood SOS</button>
-            <button class="btn-ghost btn-sm"
-              onclick="setNlpExample('د باران اوبه کور ته راغلې، ماشومان ګیر پاتې دي')">Pashto Distress</button>
-            <button class="btn-ghost btn-sm"
-              onclick="setNlpExample('Severe flash flood washed out river bridge, medical unit required')">English
-              Emergency</button>
-          </div>
-
-          <div class="telem-terminal-screen" id="nlp-terminal-output">
-            <div class="telem-log-line gold">[TOKENIZER RESULTS]:</div>
-            <div class="telem-log-line cyan">• Detected Script: Urdu (Perso-Arabic)</div>
-            <div class="telem-log-line green">• Extracted Tokens: ['سیلاب', 'پانی', 'گھر', 'داخل', 'مدد']</div>
-            <div class="telem-log-line gold">• Intent Classification: EMERGENCY_RESCUE_DISPATCH</div>
-            <div class="telem-log-line green">• Named Entities: { HAZARD: 'Flood', SEVERITY: 'CRITICAL' }</div>
-            
-          </div>
-        </div>
-
-        <!-- Pane 3: Cluster Telemetry & Ingress -->
-        <div class="telemetry-view-pane" id="pane-cluster">
-          <div class="telemetry-live-metrics-grid">
-            <div class="telem-metric-card">
-              <div class="telem-metric-label">Kubernetes Pod Status</div>
-              <div class="telem-metric-val" style="color: #68d391;" id="k8s-pod-count">12 Pods Running</div>
-            </div>
-            <div class="telem-metric-card">
-              <div class="telem-metric-label">Redis Cache Hit Ratio</div>
-              <div class="telem-metric-val">98.6%</div>
-            </div>
-            <div class="telem-metric-card">
-              <div class="telem-metric-label">WebSocket Ingress</div>
-              <div class="telem-metric-val" id="k8s-ws-count">1,840 Active</div>
-            </div>
-            <div class="telem-metric-card">
-              <div class="telem-metric-label">Cluster CPU Load</div>
-              <div class="telem-metric-val" style="color: var(--cyan-primary);" id="k8s-cpu-val">24.2%</div>
-            </div>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <span class="copy-mini-label">Distributed Ingress Stream</span>
-            <button class="btn-solid btn-sm" onclick="simulateClusterLoad()">
-              ⚡ Run Ingress Stress-Test
-            </button>
-          </div>
-
-          <div class="telem-terminal-screen" id="cluster-terminal-output">
-            <div class="telem-log-line cyan">[CLUSTER]: Node 'k8s-master-uet-01' healthy. Ingress controller active.
-            </div>
-            <div class="telem-log-line green">[METRICS]: Sample values. Run the stress test to see how a cluster would scale.</div>
-            <div class="telem-log-line dim">[AUTOSCALER]: HPA target 60% CPU — Current status within optimal operating
-              bounds.</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Skills Matrix Section
-       ========================================================================== -->
-  <section class="section" id="skills" style="background: rgba(12, 14, 21, 0.4);">
-    <div class="container">
-      <div
-        style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 36px;">
-        <div>
-          <div class="section-label">Competencies</div>
-          <h2 class="section-title">Technical Mastery Matrix</h2>
-        </div>
-
-        <div class="skills-tab-row">
-          <button class="skill-selector-btn active" data-skill-tab="all">All Skills</button>
-          <button class="skill-selector-btn" data-skill-tab="ai">AI & Data Science</button>
-          <button class="skill-selector-btn" data-skill-tab="web">Web & Backend</button>
-          <button class="skill-selector-btn" data-skill-tab="languages">Languages</button>
-          <button class="skill-selector-btn" data-skill-tab="tools">Cloud & Tools</button>
-        </div>
-      </div>
-
-      <!-- Skills Grid -->
-      <div class="skills-studio-grid" id="skills-grid-container">
-
-        <div class="studio-skill-card" data-cat="ai">
-          <div class="skill-card-head">
-            <span class="skill-title-name">LLM & Multi-Agent Swarms</span>
-            <span class="skill-pill-tag">AI / ML</span>
-          </div>
-          <p class="skill-explanation">Claude Sonnet & Gemini API prompt engineering, multi-agent state machines, RAG
-            architectures.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 95%;"></div>
-          </div>
-        </div>
-
-        <div class="studio-skill-card" data-cat="ai">
-          <div class="skill-card-head">
-            <span class="skill-title-name">Classical Machine Learning</span>
-            <span class="skill-pill-tag">AI / ML</span>
-          </div>
-          <p class="skill-explanation">Naive Bayes (Gaussian/Multinomial/Bernoulli), KNN, Linear Regression, K-Means,
-            PCA, SVD.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 90%;"></div>
-          </div>
-        </div>
-
-        <div class="studio-skill-card" data-cat="ai">
-          <div class="skill-card-head">
-            <span class="skill-title-name">Multilingual NLP</span>
-            <span class="skill-pill-tag">AI / ML</span>
-          </div>
-          <p class="skill-explanation">Low-resource language tokenization, Urdu/Pashto sentiment analysis, intent
-            classification.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 88%;"></div>
-          </div>
-        </div>
-
-        <div class="studio-skill-card" data-cat="web">
-          <div class="skill-card-head">
-            <span class="skill-title-name">FastAPI & Python Backend</span>
-            <span class="skill-pill-tag">Backend</span>
-          </div>
-          <p class="skill-explanation">Async REST APIs, Redis queue integration, data validation with Pydantic,
-            low-latency microservices.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 92%;"></div>
-          </div>
-        </div>
-
-        <div class="studio-skill-card" data-cat="web">
-          <div class="skill-card-head">
-            <span class="skill-title-name">MERN & Next.js</span>
-            <span class="skill-pill-tag">Full-Stack</span>
-          </div>
-          <p class="skill-explanation">React, Next.js, Redux, Node.js, Express.js, MongoDB (Mongoose), Socket.io
-            real-time streaming.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 90%;"></div>
-          </div>
-        </div>
-
-        <div class="studio-skill-card" data-cat="web">
-          <div class="skill-card-head">
-            <span class="skill-title-name">Databases & Caching</span>
-            <span class="skill-pill-tag">Data</span>
-          </div>
-          <p class="skill-explanation">MongoDB, MySQL relational modeling, Redis in-memory caching, JSON persistence
-            patterns.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 86%;"></div>
-          </div>
-        </div>
-
-        <div class="studio-skill-card" data-cat="languages">
-          <div class="skill-card-head">
-            <span class="skill-title-name">Python</span>
-            <span class="skill-pill-tag">Language</span>
-          </div>
-          <p class="skill-explanation">NumPy, Pandas, Scikit-learn, Matplotlib, Seaborn, FastAPI, asynchronous
-            programming.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 96%;"></div>
-          </div>
-        </div>
-
-        <div class="studio-skill-card" data-cat="languages">
-          <div class="skill-card-head">
-            <span class="skill-title-name">JavaScript (ES6+)</span>
-            <span class="skill-pill-tag">Language</span>
-          </div>
-          <p class="skill-explanation">Modern asynchronous JS, DOM manipulation, Node.js runtime, WebSockets, Chrome
-            Extensions.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 90%;"></div>
-          </div>
-        </div>
-
-        <div class="studio-skill-card" data-cat="languages">
-          <div class="skill-card-head">
-            <span class="skill-title-name">Java, C & C++</span>
-            <span class="skill-pill-tag">Core CS</span>
-          </div>
-          <p class="skill-explanation">Data structures, OOP principles, JavaFX GUI architecture, systems programming
-            fundamentals.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 85%;"></div>
-          </div>
-        </div>
-
-        <div class="studio-skill-card" data-cat="tools">
-          <div class="skill-card-head">
-            <span class="skill-title-name">Docker & Cloud Native</span>
-            <span class="skill-pill-tag">DevOps</span>
-          </div>
-          <p class="skill-explanation">Containerization, multi-stage builds, version control workflows, GitHub Actions
-            CI/CD.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 88%;"></div>
-          </div>
-        </div>
-
-        <div class="studio-skill-card" data-cat="tools">
-          <div class="skill-card-head">
-            <span class="skill-title-name">Data Science Stack</span>
-            <span class="skill-pill-tag">Tools</span>
-          </div>
-          <p class="skill-explanation">Jupyter Notebooks, Scikit-learn pipelines, Matplotlib, Seaborn statistical
-            visualization.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 92%;"></div>
-          </div>
-        </div>
-
-        <div class="studio-skill-card" data-cat="tools">
-          <div class="skill-card-head">
-            <span class="skill-title-name">Search & Algorithms</span>
-            <span class="skill-pill-tag">CS Core</span>
-          </div>
-          <p class="skill-explanation">BFS, DFS, Greedy Search, A* heuristic pathfinding, dynamic programming,
-            algorithmic optimization.</p>
-          <div class="skill-progress-line">
-            <div class="skill-fill-line" style="width: 90%;"></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Leadership & Community Timeline Section
-       ========================================================================== -->
-  <section class="section" id="leadership">
-    <div class="container">
-      <div class="section-label cyan">Grassroots Leadership</div>
-      <h2 class="section-title">Community & Ecosystem Leadership</h2>
-      <p class="section-subtitle">
-        "The strongest work happens where technical depth meets community-building."
-      </p>
-
-      <div class="studio-timeline" style="margin-top: 48px;">
-
-        <!-- Timeline 1 -->
-        <div class="timeline-block">
-          <div class="timeline-anchor"></div>
-          <div class="timeline-content-card">
-            <div class="timeline-header-flex">
-              <h3 class="timeline-headline-role">Co-Founder</h3>
-              <span class="timeline-badge-date">Official Chapter • Present</span>
-            </div>
-            <div class="timeline-org-name">CNCF Peshawar (Cloud Native Computing Foundation)</div>
-            <p class="timeline-body-copy">
-              Co-founded Peshawar's officially recognized Cloud Native Computing Foundation (CNCF) community chapter.
-              Leading containerization workshops, microservices architecture bootcamps, and cloud-native education for
-              university students across Khyber Pakhtunkhwa.
-            </p>
-            <div class="timeline-tag-cloud">
-              <span class="timeline-micro-tag">Cloud Native</span>
-              <span class="timeline-micro-tag">Kubernetes</span>
-              <span class="timeline-micro-tag">Grassroots Tech</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Timeline 2 -->
-        <div class="timeline-block">
-          <div class="timeline-anchor"></div>
-          <div class="timeline-content-card">
-            <div class="timeline-header-flex">
-              <h3 class="timeline-headline-role">Co-Chair of Communications</h3>
-              <span class="timeline-badge-date">Leadership</span>
-            </div>
-            <div class="timeline-org-name">ASME Student Chapter, UET Peshawar</div>
-            <p class="timeline-body-copy">
-              Directing communications strategy, technical publishing, and inter-departmental media initiatives.
-              Mentoring junior engineering cohorts in modern digital tools and technical communication.
-            </p>
-            <div class="timeline-tag-cloud">
-              <span class="timeline-micro-tag">Media Strategy</span>
-              <span class="timeline-micro-tag">Leadership</span>
-              <span class="timeline-micro-tag">ASME Global</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Timeline 3 -->
-        <div class="timeline-block">
-          <div class="timeline-anchor"></div>
-          <div class="timeline-content-card">
-            <div class="timeline-header-flex">
-              <h3 class="timeline-headline-role">Community & Sponsorship Lead</h3>
-              <span class="timeline-badge-date">Milestones</span>
-            </div>
-            <div class="timeline-org-name">Peshawar Tech Milestone Summits</div>
-            <p class="timeline-body-copy">
-              Spearheaded sponsorship and community outreach for premier regional tech milestones including:
-            </p>
-            <div class="timeline-tag-cloud" style="margin-top: 8px;">
-              <span class="timeline-micro-tag">AWS Cloud Day Peshawar (City First)</span>
-              <span class="timeline-micro-tag">Supabase Meetups Peshawar</span>
-              <span class="timeline-micro-tag">FutureVerse 2026 @ TMUC</span>
-              <span class="timeline-micro-tag">GitHub & Notion Masterclasses</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Contact & Coordinates Section
-       ========================================================================== -->
-  <section class="section" id="contact" style="background: rgba(12, 14, 21, 0.4);">
-    <div class="container">
-      <div class="section-label">Let's Build</div>
-      <h2 class="section-title">Initiate Collaboration</h2>
-      <p class="section-subtitle">
-        Whether you are building an AI initiative, seeking an associate engineer, or organizing tech community events.
-      </p>
-
-      <div class="contact-studio-grid" style="margin-top: 40px;">
-        <!-- Left Side: Copyable Coordinates -->
-        <div class="contact-studio-panel">
-          <div>
-            <h3 class="font-display" style="font-size: 1.35rem; margin-bottom: 8px; color: var(--text-pure);">Direct
-              Coordinates</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">Click any item below to copy
-              instantly to your clipboard.</p>
-
-            <div class="copyable-action-card"
-              onclick="copyToClipboard('ahmadazizalt@gmail.com', 'Email copied to clipboard!')">
-              <div>
-                <div class="copy-mini-label">Email Address</div>
-                <div class="copy-main-val">ahmadazizalt@gmail.com</div>
-              </div>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6c387" stroke-width="2">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-              </svg>
-            </div>
-
-            <div class="copyable-action-card"
-              onclick="copyToClipboard('+923299345969', 'Phone number copied to clipboard!')">
-              <div>
-                <div class="copy-mini-label">Phone / WhatsApp</div>
-                <div class="copy-main-val">+92 329 9345969</div>
-              </div>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6c387" stroke-width="2">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-              </svg>
-            </div>
-
-            <div class="copyable-action-card" onclick="copyToClipboard('Peshawar, KPK, Pakistan', 'Location copied!')">
-              <div>
-                <div class="copy-mini-label">Location</div>
-                <div class="copy-main-val">Peshawar, KPK, Pakistan</div>
-              </div>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6c387" stroke-width="2">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-            </div>
-          </div>
-
-          <div style="margin-top: 24px;">
-            <div class="copy-mini-label" style="margin-bottom: 10px;">Profiles</div>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <a href="https://github.com/adotak" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">
-                GitHub: adotak
-              </a>
-              <a href="https://linkedin.com/in/ahmadazizktk" target="_blank" rel="noopener noreferrer"
-                class="btn-ghost btn-sm">
-                LinkedIn: ahmadazizktk
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Side: Direct Message Form -->
-        <div class="contact-studio-panel">
-          <h3 class="font-display" style="font-size: 1.35rem; margin-bottom: 4px; color: var(--text-pure);">Send a
-            Direct Inquiry</h3>
-          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Messages route directly to Ahmad
-            Aziz.</p>
-
-          <form id="portfolio-contact-form" onsubmit="handleContactSubmit(event)">
-            <div>
-              <label class="copy-mini-label">Your Name</label>
-              <input type="text" id="contact-name" required class="form-control-input" placeholder="Sarah Jenkins" />
-            </div>
-
-            <div>
-              <label class="copy-mini-label">Your Email</label>
-              <input type="email" id="contact-email" required class="form-control-input"
-                placeholder="name@company.com" />
-            </div>
-
-            <div>
-              <label class="copy-mini-label">Message</label>
-              <textarea id="contact-message" required class="form-control-input"
-                placeholder="Let's discuss an AI role, engineering project, or collaboration..."></textarea>
-            </div>
-
-            <button type="submit" class="btn-solid" style="width: 100%;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="22" y1="2" x2="11" y2="13" />
-                <polygon points="22 2 15 22 11 13 2 9 22 2" />
-              </svg>
-              Transmit Message
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       Footer
-       ========================================================================== -->
-  <footer style="padding: 40px 0; border-top: 1px solid var(--border-hairline); background: var(--bg-canvas);">
-    <div class="container"
-      style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+    <section class="about" id="about">
+      <img src="assets/images/ahmad.webp" width="640" height="1067" loading="lazy" alt="Ahmad Aziz in a black suit and tie">
       <div>
-        <strong class="font-display" style="font-size: 1.05rem; color: var(--text-pure);">Ahmad Aziz</strong>
-        <p style="font-size: 0.8rem; color: var(--text-muted); font-style: italic;">"Top 5 but I am top 2 and I am not
-          2"</p>
+        <h2>Outside the code</h2>
+        <p>I help run Peshawar’s tech community. I co-founded CNCF Peshawar, the city’s Cloud Native Computing Foundation chapter, and I’m Co-Chair of Communications for the ASME student chapter at UET.</p>
+        <p>I’ve helped organize AWS Cloud Day Peshawar, the Supabase meetups, FutureVerse 2026, and GitHub and Notion workshops, mostly on sponsorship and outreach.</p>
+        <h3>What I work with</h3>
+        <dl>
+          <div><dt>AI and data</dt><dd>Python, scikit-learn, pandas, prompt engineering, Urdu and English text</dd></div>
+          <div><dt>Web</dt><dd>React, Next.js, Node.js, Express, FastAPI, Socket.IO</dd></div>
+          <div><dt>Data stores</dt><dd>MongoDB, MySQL, PostgreSQL, Redis</dd></div>
+          <div><dt>Also</dt><dd>Java, C, C++, Docker, GitHub Actions</dd></div>
+        </dl>
+        <p><a class="button" href="assets/docs/Ahmad_Aziz_Resume.pdf">Download my resume</a></p>
       </div>
-      <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right;">
-        <div style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255,255,255,0.03); font-size: 0.72rem; color: var(--text-muted);">
-          <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #59d38f; box-shadow: 0 0 12px rgba(89, 211, 143, 0.8);"></span>
-          <span id="availability-status">Available for AI engineering collaborations and prototype builds.</span>
-        </div>
-        <div style="font-size: 0.8rem; color: var(--text-dim);">
-          &copy; <span id="footer-year">2026</span> Ahmad Aziz • Built with Vanilla Web Standards
-        </div>
-      </div>
-    </div>
-  </footer>
+    </section>
 
-  <!-- ==========================================================================
-       Interactive Project Simulation Modals
-       ========================================================================== -->
+    <section class="contact" id="contact">
+      <h2>Working on something? Write to me.</h2>
+      <p class="email"><a href="mailto:ahmadazizalt@gmail.com">ahmadazizalt@gmail.com</a></p>
+      <p><a href="https://wa.me/923299345969">WhatsApp</a> <a href="https://linkedin.com/in/ahmadazizktk">LinkedIn</a> <a href="https://github.com/adotak">GitHub</a></p>
+    </section>
+  </main>
 
-  <!-- Modal 1: FloodCommand Simulator -->
-  <div class="modal-backdrop" id="modal-floodcommand" onclick="handleBackdropClick(event, 'floodcommand')">
-    <div class="modal-window">
-      <div class="modal-header">
-        <div>
-          <h3>FloodCommand — 5-Agent Pipeline Simulator</h3>
-          <p style="font-size: 0.78rem; color: var(--gold-primary);">AtomCamp National AI Hackathon • Autonomous
-            Disaster Response</p>
-        </div>
-        <button class="modal-close-icon-btn" onclick="closeDemoModal('floodcommand')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <div class="modal-scroll-area">
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
-          A scripted example of the dispatch loop. Click a message to follow it from WhatsApp to a rescue team.
-        </p>
-
-        <div
-          style="background: #080a0f; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline); padding: 20px; margin-bottom: 16px;">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-            <div>
-              <label class="copy-mini-label" style="display: block; margin-bottom: 8px;">Select Inbound WhatsApp
-                SOS:</label>
-              <div style="display: flex; flex-direction: column; gap: 8px;">
-                <button class="btn-ghost"
-                  style="text-align: left; justify-content: flex-start; padding: 10px; font-size: 0.8rem;"
-                  onclick="runFloodSim('urdu')">
-                  <strong>Urdu Distress (Nowshera):</strong><br>
-                  <span style="color: var(--gold-primary);">"سیلاب کا پانی گھر میں داخل ہو گیا ہے، 4 افراد چھت پر پھنسے
-                    ہیں"</span>
-                </button>
-                <button class="btn-ghost"
-                  style="text-align: left; justify-content: flex-start; padding: 10px; font-size: 0.8rem;"
-                  onclick="runFloodSim('pashto')">
-                  <strong>Pashto Distress (Charsadda):</strong><br>
-                  <span style="color: var(--cyan-primary);">"د سیلاب اوبه کور ته ننوتي دي، ماشومان ګیر پاتې دي"</span>
-                </button>
-                <button class="btn-ghost"
-                  style="text-align: left; justify-content: flex-start; padding: 10px; font-size: 0.8rem;"
-                  onclick="runFloodSim('english')">
-                  <strong>English Distress (Swat Valley):</strong><br>
-                  <span>"River washed out bridge. 12 stranded tourists need boat."</span>
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <label class="copy-mini-label" style="display: block; margin-bottom: 8px;">Agent Execution Log:</label>
-              <div class="font-mono" id="flood-feed"
-                style="background: #040508; border-radius: var(--radius-xs); padding: 12px; height: 190px; overflow-y: auto; font-size: 0.76rem; border: 1px solid rgba(255,255,255,0.05);">
-                <div style="color: var(--text-dim);">[SYSTEM] Click a distress message to start agent simulation...
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="outage-bar" id="outage-bar" hidden>
+    <p>Eight of twelve still work.</p>
+    <button type="button" id="restore">Turn it back on</button>
   </div>
+  <p class="sr-only" role="status" id="status"></p>
 
-  <!-- Modal 2: MediGuide Chatbot Simulator -->
-  <div class="modal-backdrop" id="modal-mediguide" onclick="handleBackdropClick(event, 'mediguide')">
-    <div class="modal-window">
-      <div class="modal-header">
-        <div>
-          <h3>MediGuide — AI Symptom Triage Chatbot</h3>
-          <p style="font-size: 0.78rem; color: var(--cyan-primary);">Bilingual (English / Urdu) Healthcare Accessibility
-            Engine</p>
-        </div>
-        <button class="modal-close-icon-btn" onclick="closeDemoModal('mediguide')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <div class="modal-scroll-area">
-        <div
-          style="background: #080a0f; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline); padding: 20px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <span style="font-size: 0.8rem; color: var(--text-muted);">Gemini AI Triage Engine</span>
-            <div style="display: flex; gap: 6px;">
-              <button class="btn-ghost btn-sm" onclick="setChatLang('en')">EN</button>
-              <button class="btn-ghost btn-sm" onclick="setChatLang('ur')">اردو</button>
-            </div>
-          </div>
-
-          <div id="mediguide-messages"
-            style="height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #040508; padding: 12px; border-radius: var(--radius-xs); margin-bottom: 12px;">
-            <div
-              style="background: rgba(255,255,255,0.06); padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; max-width: 80%; align-self: flex-start;">
-              Hello! I am MediGuide. Please describe your symptoms (English or Urdu) for immediate clinical triage
-              advice.
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 8px;">
-            <input type="text" class="form-control-input" style="margin: 0;" id="mediguide-input"
-              placeholder="e.g. 'high fever with shivering' or 'شدید سر درد'..."
-              onkeypress="if(event.key==='Enter') sendMediGuideMessage()" />
-            <button class="btn-solid btn-sm" onclick="sendMediGuideMessage()">Send</button>
-          </div>
-        </div>
-
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
-          <span style="font-size: 0.78rem; color: var(--text-muted);">Quick prompts:</span>
-          <button class="btn-ghost btn-sm"
-            onclick="fillMediPrompt('High fever for 3 days with shivering and headache')">Fever & Shivering</button>
-          <button class="btn-ghost btn-sm" onclick="fillMediPrompt('شدید کھانسی اور سانس لینے میں دشواری')">سانس میں
-            دشواری (Urdu)</button>
-          <button class="btn-ghost btn-sm"
-            onclick="fillMediPrompt('Sudden sharp chest pain radiating to left arm')">Chest Pain (Red Flag)</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 3: AudiWave Visualizer -->
-  <div class="modal-backdrop" id="modal-audiwave" onclick="handleBackdropClick(event, 'audiwave')">
-    <div class="modal-window">
-      <div class="modal-header">
-        <div>
-          <h3>AudiWave — Audio-to-Sign-Language Extension</h3>
-          <p style="font-size: 0.78rem; color: var(--gold-primary);">Manifest V3 • Real-Time Speech to ASL Gloss
-            Pipeline</p>
-        </div>
-        <button class="modal-close-icon-btn" onclick="closeDemoModal('audiwave')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <div class="modal-scroll-area" style="text-align: center;">
-        <div
-          style="background: #080a0f; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline); padding: 24px;">
-          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
-            Simulate real-time tab audio stream transcription into American Sign Language (ASL) grammatical gloss
-            tokens:
-          </p>
-
-          <div class="wave-visualizer-box" id="wave-bars-box">
-            <div class="audio-bar"></div>
-            <div class="audio-bar"></div>
-            <div class="audio-bar"></div>
-            <div class="audio-bar"></div>
-            <div class="audio-bar"></div>
-            <div class="audio-bar"></div>
-            <div class="audio-bar"></div>
-            <div class="audio-bar"></div>
-            <div class="audio-bar"></div>
-            <div class="audio-bar"></div>
-            <div class="audio-bar"></div>
-            <div class="audio-bar"></div>
-          </div>
-
-          <div class="font-mono" id="asl-output"
-            style="padding: 16px; border-radius: var(--radius-xs); background: rgba(79, 209, 197, 0.08); border: 1px solid rgba(79, 209, 197, 0.2); font-size: 0.92rem; color: var(--cyan-primary); margin-bottom: 16px;">
-            [ASL GLOSS STREAM]: PRESS START TO TRANSLATE AUDIO
-          </div>
-
-          <button class="btn-solid btn-sm" id="audiwave-toggle-btn" onclick="toggleAudioWaveSim()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polygon points="5 3 19 12 5 21 5 3" />
-            </svg>
-            Start Audio Stream Simulation
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 4: Synapse Details -->
-  <div class="modal-backdrop" id="modal-synapse" onclick="handleBackdropClick(event, 'synapse')">
-    <div class="modal-window">
-      <div class="modal-header">
-        <div>
-          <h3>Cloud Native & Distributed Architecture</h3>
-          <p style="font-size: 0.78rem; color: var(--gold-primary);">CNCF Microservices & Real-Time Topology</p>
-        </div>
-        <button class="modal-close-icon-btn" onclick="closeDemoModal('synapse')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <div class="modal-scroll-area">
-        <h4 style="color: var(--gold-primary); margin-bottom: 8px;">Backend Architecture & Engineering</h4>
-        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">
-          Designed for high-concurrency microservices, containerization with Docker, and Kubernetes deployment specs for
-          the CNCF Peshawar developer ecosystem.
-        </p>
-
-        <!-- Live Cluster Simulation -->
-        <div
-          style="background: #080a0f; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline); padding: 18px; margin-bottom: 16px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span class="copy-mini-label">Simulated Cluster</span>
-            <button class="btn-ghost btn-sm" onclick="runClusterStressTest()">Run Ingress Benchmark</button>
-          </div>
-          <div class="font-mono" id="cluster-feed"
-            style="font-size: 0.78rem; color: var(--cyan-primary); line-height: 1.6;">
-            • Kubernetes Pods: 6 Active / 0 Restarting<br>
-            • Ingress Latency: 12ms avg <br>
-            • Active WebSocket Channels: 1,420 Connected
-          </div>
-        </div>
-
-        <div
-          style="background: rgba(255,255,255,0.03); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline);">
-          <strong style="color: var(--text-pure);">Note:</strong> The numbers above are simulated examples, not
-          measurements.
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 5: OilRigX / ORION Details -->
-  <div class="modal-backdrop" id="modal-orion" onclick="handleBackdropClick(event, 'orion')">
-    <div class="modal-window">
-      <div class="modal-header">
-        <div>
-          <h3>OilRigX (ORION) — Industrial AI Suite</h3>
-          <p style="font-size: 0.78rem; color: var(--gold-primary);">Anomaly Detection & Multi-Agent Response
-          </p>
-        </div>
-        <button class="modal-close-icon-btn" onclick="closeDemoModal('orion')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <div class="modal-scroll-area">
-        <h4 style="color: var(--gold-primary); margin-bottom: 8px;">Offshore Telemetry & Diagnostics</h4>
-        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">
-          ORION watches a simulated rig, warns when a machine's pressure stops looking healthy, and checks the machines
-          upstream to find where a failure started. The demo below is a scripted example.
-        </p>
-
-        <!-- Live Orion Telemetry Test -->
-        <div
-          style="background: #080a0f; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline); padding: 18px; margin-bottom: 16px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span class="copy-mini-label">Sensor Telemetry Scanner</span>
-            <button class="btn-solid btn-sm" onclick="runOrionScan()">Simulate a Leak</button>
-          </div>
-          <div class="font-mono" id="orion-telemetry-feed"
-            style="font-size: 0.78rem; color: var(--gold-primary); line-height: 1.6;">
-            [STATUS]: Sensor stream stable (Drill temp: 64°C • Vibration: 0.02g • Pressure: 1,200 PSI)<br>
-            [AGENTS]: Maintenance, Emergency, Safety and Robotics agents standing by.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Back to Top -->
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-      <polyline points="18 15 12 9 6 15" />
-    </svg>
-  </button>
-
-  <!-- Toast Notification Container -->
-  <div class="toast-container" id="toast-container"></div>
-
-  <!-- Main Interaction Script -->
   <script src="app.js"></script>
 </body>
-
 </html>
